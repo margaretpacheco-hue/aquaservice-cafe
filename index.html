@@ -68,6 +68,11 @@ section[id]{scroll-margin-top:52px}
 .su{display:block;font-family:Fraunces,Georgia,serif;font-size:18px;color:var(--goldd);margin-top:6px}
 .st p{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.5}
 .mq-h{font-size:clamp(22px,2.4vw,26px);margin:clamp(40px,5vw,60px) 0 18px;color:var(--roast)}
+.excl{display:flex;align-items:center;gap:clamp(18px,3vw,32px);margin-top:clamp(32px,4vw,48px);background:var(--roast);border-radius:18px;padding:clamp(24px,3.4vw,38px)}
+.excl svg{flex:none;width:52px;height:52px;fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.excl h3{font-size:clamp(23px,2.8vw,32px);line-height:1.15;color:var(--crema)}
+.excl p{font-size:16px;color:#E3D4BF;margin-top:8px}
+@media(max-width:520px){.excl{flex-direction:column;align-items:flex-start}}
 .tres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .tres>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px}
 .tres b{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--roast);font-weight:600}
@@ -121,7 +126,7 @@ section[id]{scroll-margin-top:52px}
     </ul>
     <h3 class="sub2 reveal">Y además, tu servicio de café</h3>
     <div class="svc reveal">
-      <div><b>Máquina de café cedida</b><p>Valorada en 100 €, mientras seas cliente.</p></div>
+      <div><b>Máquina de café cedida</b><p>Valorada en 100 €, mientras seas cliente de café. Exclusiva para nuestras cápsulas.</p></div>
       <div><b>Garantía infinita</b><p>Si se estropea, te la cambiamos mientras sigas con nosotros.</p></div>
       <div><b>Sin permanencia</b><p>Si no te convence, nos devuelves la máquina.</p></div>
       <div><b>Cambia de café cuando quieras</b><p>Antes de tu reparto, desde la app o llamándonos.</p></div>
@@ -232,6 +237,7 @@ html{scroll-padding-top:24px}
 <section id="conoce" class="band">
   <div class="wrap">
     <div class="reveal"><div class="eyebrow">3</div><h2 class="title">Conoce nuestros cafés</h2>
+    <p class="lede">Siete cafés creados para nuestra máquina, los únicos compatibles con ella.</p>
     </div>
     <div class="facts">
       <div class="fact reveal"><svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><div><span class="fn">16</span><span class="ft">cápsulas por caja</span></div></div>
@@ -316,6 +322,7 @@ html{scroll-padding-top:24px}
       
         <div class="st reveal"><span class="sn">15</span><span class="su">segundos y lista</span><p>Desde que la enciendes, en 15 segundos está preparada para tu primer café.</p></div></div>
     </div>
+    <div class="excl reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10l-1.5 3h-7z"/><path d="M8.5 8 9.5 19a1 1 0 0 0 1 .9h3a1 1 0 0 0 1-.9L15.5 8"/></svg><div><h3>Una máquina exclusiva para nuestro café</h3><p>Funciona únicamente con las cápsulas de Aquaservice Café: están hechas la una para la otra.</p></div></div>
     <h3 class="mq-h reveal">Café de cafetería, sin complicaciones</h3>
     <div class="tres">
       <div class="reveal"><b>Un botón y listo</b><p>Sin pesar, moler ni prensar.</p></div>
@@ -411,9 +418,9 @@ section[id]{scroll-margin-top:58px}
   <div class="wrap">
     <div class="reveal"><h2 class="title">Si te preguntan…</h2></div>
     <div class="faq">
+      <div class="fq reveal"><b>¿Sirven otras cápsulas?</b><p>La máquina funciona solo con las nuestras. Las del súper o de otras marcas no son compatibles y pueden dañarla.</p></div>
       <div class="fq reveal"><b>¿Cuál tiene más cafeína?</b><p>La intensidad habla del sabor del café, no de su cafeína. Si prefieres menos cafeína, te recomiendo nuestro Lungo Decaffeinato.</p></div>
       <div class="fq reveal"><b>El descafeinado no me gusta.</b><p>Te sorprenderá: en nuestras catas a ciegas, nadie supo distinguirlo. Le quitamos la cafeína de forma natural, con CO₂.</p></div>
-      <div class="fq reveal"><b>¿Sirven las cápsulas del súper?</b><p>No. Nuestro café es exclusivo: máquina y café están pensados el uno para el otro.</p></div>
       <div class="fq reveal"><b>Ya tengo Nespresso o Dolce Gusto.</b><p>Muchos clientes las combinan. La diferencia es que el nuestro te llega a casa con el agua, y así siempre tienes tu café.</p></div>
       <div class="fq reveal"><b>¿Y si no me gusta?</b><p>Encontraremos el tuyo: puedes cambiar de variedad cuando quieras, desde la app o por teléfono.</p></div>
       <div class="fq reveal"><b>Me lo pienso.</b><p>Claro. Ten en cuenta que no hay permanencia: si no te convence, nos devuelves la máquina, sin compromiso.</p></div>
@@ -438,6 +445,42 @@ document.querySelectorAll('.grid,.rz,.qs,.faq,.mq-s,.tres,.facts').forEach(funct
 (function(){var links=document.querySelectorAll('.toc a');if(!('IntersectionObserver' in window))return;var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on');}});},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(function(sec){io.observe(sec)});})();
+</script>
+<style>
+.fb-btn{position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:40;display:flex;align-items:center;height:56px;min-width:56px;background:var(--roast);color:var(--crema);border:1px solid var(--gold);border-radius:28px;padding:0 15px;font:14px/1 Verdana,Geneva,sans-serif;cursor:pointer;box-shadow:0 14px 30px -12px rgba(30,18,11,.6);transition:background .25s}
+.fb-t{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .45s ease,opacity .3s ease,margin .45s ease}
+.fb-btn.ver .fb-t,.fb-btn:focus-visible .fb-t{max-width:180px;opacity:1;margin:0 5px 0 10px}
+@media(hover:hover){.fb-btn:hover .fb-t{max-width:180px;opacity:1;margin:0 5px 0 10px}}
+.fb-btn:hover{background:var(--esp)}
+.fb-btn svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fb-btn:focus-visible,.fb-x:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fb{position:fixed;right:clamp(14px,2.4vw,28px);bottom:calc(clamp(14px,2.4vw,28px) + 68px);z-index:41;width:min(380px,calc(100vw - 28px));height:min(700px,calc(100vh - 106px));height:min(700px,calc(100dvh - 106px));background:#fff;border:1px solid var(--gold);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -24px rgba(30,18,11,.6)}
+.fb[hidden]{display:none}
+.fb-h{display:flex;justify-content:flex-end;background:var(--roast);padding:3px 8px}
+.fb-x{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--crema);font-size:24px;line-height:1;cursor:pointer}
+.fb-x:hover{background:rgba(255,255,255,.12)}
+.fb-c{flex:1;position:relative;overflow:hidden;min-height:0}
+.fb-c::before{content:"Cargando…";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--soft)}
+.fb-c iframe{--z:.8;position:absolute;top:0;left:0;width:calc(100%/var(--z));height:calc(100%/var(--z));border:0;transform:scale(var(--z));transform-origin:0 0}
+@media(max-width:560px){.fb-c iframe{--z:.88}}
+.fb-m{position:absolute;inset:0;background:#fff;display:grid;place-items:center;text-align:center;padding:28px;font-size:15px;color:var(--soft)}
+.fb-f{font-size:12px;color:var(--soft);text-align:center;padding:9px 12px;border-top:1px solid var(--line);background:var(--mist)}.fb-f a{color:var(--goldd)}
+@media print{.fb,.fb-btn{display:none}}
+</style>
+<button class="fb-btn" type="button" aria-label="Deja tu comentario" aria-expanded="false" aria-controls="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg><span class="fb-t">Deja tu comentario</span></button>
+<div class="fb" id="fb" role="dialog" aria-label="Deja tu comentario" hidden><div class="fb-h"><button class="fb-x" type="button" aria-label="Cerrar">×</button></div><div class="fb-c"></div><p class="fb-f">¿No ves el formulario? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Hq_WUDl9WES5ogJbEMPQQHqGUKJBmAxCsfdPnf0hbFFUQUlSVjE2SEw5MDdTOEZJTlNFSVlMNVpEWS4u" target="_blank" rel="noopener">Ábrelo aquí</a></p></div>
+<script>
+(function(){
+var URL_FORM='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Hq_WUDl9WES5ogJbEMPQQHqGUKJBmAxCsfdPnf0hbFFUQUlSVjE2SEw5MDdTOEZJTlNFSVlMNVpEWS4u&embed=true';
+var b=document.querySelector('.fb-btn'),p=document.getElementById('fb'),x=p.querySelector('.fb-x');
+function abrir(){if(!p.querySelector('iframe,.fb-m')){var f=document.createElement('iframe');f.title='Formulario de comentarios';f.src=URL_FORM;p.querySelector('.fb-c').appendChild(f);}p.hidden=false;b.setAttribute('aria-expanded','true');x.focus();}
+function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');b.focus();}
+b.addEventListener('click',function(){p.hidden?abrir():cerrar();});
+document.addEventListener('securitypolicyviolation',function(e){var f=p.querySelector('iframe');if(f&&/frame|child|default/.test(e.effectiveDirective||e.violatedDirective)&&/forms\.cloud\.microsoft/.test(e.blockedURI)){var m=document.createElement('p');m.className='fb-m';m.textContent='El formulario no se puede mostrar en esta vista previa. Abre la guía desde su enlace para dejar tu comentario.';f.replaceWith(m);}});
+setTimeout(function(){b.classList.add('ver');setTimeout(function(){b.classList.remove('ver');},5000);},1200);
+x.addEventListener('click',cerrar);document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&!b.contains(e.target))cerrar();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)cerrar();});
+})();
 </script>
 </body>
 </html>
